@@ -1,3 +1,1 @@
-# If you ever read this, Muskaan...
-Run: `npm install && npm run dev` then open http://localhost:3000
-Edit all text in `src/data/*.ts` (search for `[EDIT`). Optional music: add `public/music.mp3`.
+jjj
