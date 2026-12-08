@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-fredoka: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-nunito: "Nunito", system-ui, sans-serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-caveat: "Caveat", cursive, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #FFF7FA;
+  color: #49353C;
+  font-family: var(--font-nunito), sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.paper-letter {
+  background-color: #FFFDF9;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(252, 228, 236, 0.32), transparent 55%),
+    repeating-linear-gradient(transparent, transparent 35px, #F4E6EC 36px);
+  box-shadow: 0 1px 0 #FFFFFF inset, 0 22px 46px -20px rgba(121, 85, 72, 0.25);
+  border: 1px solid #F3DCE4;
+}
+
+.paper-cream {
+  background-color: #FFF9F0;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(246, 201, 213, 0.25), transparent 50%),
+    repeating-linear-gradient(transparent, transparent 35px, #EFE3D4 36px);
+  box-shadow: 0 1px 0 #FFFFFF inset, 0 22px 46px -20px rgba(121, 85, 72, 0.28);
+  border: 1px solid #EDE0D1;
+}
+
+.glass-kawaii {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 201, 213, 0.65);
+}
+
+.rose-petal {
+  position: fixed;
+  top: -8vh;
+  border-radius: 75% 10% 75% 10%;
+  background: linear-gradient(135deg, #F6C9D5 0%, #E99AAF 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+:focus-visible {
+  outline: 2px solid #E99AAF;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
